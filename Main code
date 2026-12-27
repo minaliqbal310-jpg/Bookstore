@@ -1,0 +1,180 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Function prototypes
+void displayMenu();
+void displayBooks(int category);
+void purchaseBooks();
+float calculateDiscount(float total, int quantity, int day);
+void generateBill(float total, float discount);
+
+// Book information
+string books[4][4] = {
+    {"Urdu Thriller", "Urdu Suspense", "Urdu Comedy", "Urdu Romance"},
+    {"English Thriller", "English Suspense", "English Action", "English Comedy"},
+    {"Fairy Tales", "Moral Stories", "Adventure Stories", "Animal Stories"},
+    {"Science Books", "History Books", "Technology Books", "General Knowledge"}
+};
+
+// Book prices
+float prices[4][4] = {
+    {1000, 900, 700, 750},
+    {1200, 1000, 950, 800},
+    {500, 450, 550, 400},
+    {800, 750, 1000, 650}
+};
+
+// Main function
+int main()
+{
+    cout << "====================================\n";
+    cout << "       ONLINE BOOKSTORE SYSTEM      \n";
+    cout << "====================================\n";
+
+    purchaseBooks();
+
+    return 0;
+}
+
+// Display categories
+void displayMenu()
+{
+    cout << "\n----- BOOK CATEGORIES -----\n";
+    cout << "1. Urdu Novels\n";
+    cout << "2. English Novels\n";
+    cout << "3. Kids Stories\n";
+    cout << "4. Information Books\n";
+    cout << "5. Exit Shopping\n";
+}
+
+// Display books in selected category
+void displayBooks(int category)
+{
+    cout << "\nAvailable Books:\n";
+
+    for (int i = 0; i < 4; i++)
+    {
+        cout << i + 1 << ". "
+             << books[category][i]
+             << " - Rs. "
+             << prices[category][i] << endl;
+    }
+}
+
+// Purchase books
+void purchaseBooks()
+{
+    int category, choice, quantity;
+    int totalQuantity = 0;
+    int day;
+
+    float total = 0;
+    float discount = 0;
+
+    char again;
+
+    do
+    {
+        displayMenu();
+
+        cout << "\nSelect category: ";
+        cin >> category;
+
+        if (category == 5)
+            break;
+
+        if (category < 1 || category > 4)
+        {
+            cout << "Invalid category!\n";
+            continue;
+        }
+
+        displayBooks(category - 1);
+
+        cout << "\nSelect book number: ";
+        cin >> choice;
+
+        if (choice < 1 || choice > 4)
+        {
+            cout << "Invalid book selection!\n";
+            continue;
+        }
+
+        cout << "Enter quantity: ";
+        cin >> quantity;
+
+        if (quantity <= 0)
+        {
+            cout << "Invalid quantity!\n";
+            continue;
+        }
+
+        total += prices[category - 1][choice - 1] * quantity;
+
+        totalQuantity += quantity;
+
+        cout << "\nBook added to cart successfully!\n";
+
+        cout << "Do you want to purchase another book? (Y/N): ";
+        cin >> again;
+
+    } while (again == 'Y' || again == 'y');
+
+    if (total == 0)
+    {
+        cout << "\nNo books purchased.\n";
+        return;
+    }
+
+    cout << "\n----- SPECIAL DAY OFFERS -----\n";
+    cout << "1. Normal Day\n";
+    cout << "2. Eid / Special Day\n";
+
+    cout << "Select day type: ";
+    cin >> day;
+
+    discount = calculateDiscount(total, totalQuantity, day);
+
+    generateBill(total, discount);
+}
+
+// Calculate discount
+float calculateDiscount(float total, int quantity, int day)
+{
+    float discount = 0;
+
+    if (day == 2)
+    {
+        if (quantity >= 3)
+            discount = total * 0.15;
+        else if (quantity == 2)
+            discount = total * 0.10;
+    }
+    else if (day == 1)
+    {
+        if (quantity >= 3)
+            discount = total * 0.05;
+    }
+
+    return discount;
+}
+
+// Generate final bill
+void generateBill(float total, float discount)
+{
+    float finalAmount = total - discount;
+
+    cout << "\n====================================\n";
+    cout << "             FINAL BILL             \n";
+    cout << "====================================\n";
+
+    cout << "Total Amount: Rs. " << total << endl;
+    cout << "Discount: Rs. " << discount << endl;
+
+    cout << "Final Amount: Rs. " << finalAmount << endl;
+
+    cout << "====================================\n";
+    cout << "     THANK YOU FOR SHOPPING!        \n";
+    cout << "====================================\n";
+}
